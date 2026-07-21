@@ -106,9 +106,16 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
         // A modal overlay or the preloader freezes the narrative — swallow
         // every input (wheel and touch alike) before Lenis gets to move
         // anything; wheel notches during the load would page the story
-        // invisibly behind the overlay.
+        // invisibly behind the overlay. touchstart/touchend are left alone:
+        // they bracket a tap rather than a drag, and preventDefault on them
+        // stops iOS/Android from ever synthesizing the click — which killed
+        // taps on the overlay's own controls (Entrar, close buttons, the
+        // carousel). touchmove (an actual drag) still gets swallowed below.
         if (scrollLock.active || phaseRef.current !== "ready") {
-          if (data.event.cancelable) data.event.preventDefault();
+          const type = data.event.type;
+          if (type !== "touchstart" && type !== "touchend" && data.event.cancelable) {
+            data.event.preventDefault();
+          }
           return false;
         }
         if (!data.event.type.includes("wheel")) return true;
