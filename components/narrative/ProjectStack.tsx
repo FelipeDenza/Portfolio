@@ -3,6 +3,7 @@
 import { useEffect, useRef, type CSSProperties } from "react";
 import { useReducedMotion } from "@/components/providers";
 import { sceneBridge } from "@/components/canvas/sceneBridge";
+import { ProjectDemoTrigger } from "./ProjectDemoTrigger";
 import { getActRange, projectsData, STEP_COUNT } from "./narrative.data";
 
 /**
@@ -184,7 +185,13 @@ export function ProjectStack() {
                 <span aria-hidden="true">→</span>
               </a>
             ) : (
-              <span className="text-ink/40">Demo próximamente</span>
+              <ProjectDemoTrigger
+                title={project.title}
+                code={project.code}
+                year={project.year}
+                accent={project.accent}
+                images={project.link.images}
+              />
             )}
           </div>
         </article>

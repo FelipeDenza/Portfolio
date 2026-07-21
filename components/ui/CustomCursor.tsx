@@ -82,7 +82,7 @@ export function CustomCursor() {
   return (
     <div
       ref={wrapperRef}
-      className={`pointer-events-none fixed left-0 top-0 z-(--z-overlay) -translate-x-1/2 -translate-y-1/2 transition-opacity duration-300 ${
+      className={`pointer-events-none fixed left-0 top-0 z-(--z-cursor) -translate-x-1/2 -translate-y-1/2 transition-opacity duration-300 ${
         hasMoved ? "opacity-100" : "opacity-0"
       }`}
     >

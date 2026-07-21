@@ -36,6 +36,7 @@ export default function Home() {
                   Repositorio de {project.title}
                 </a>
               )}
+              {project.link.type === "gallery" && <span>Demo disponible en la sección de proyectos.</span>}
             </li>
           ))}
         </ul>

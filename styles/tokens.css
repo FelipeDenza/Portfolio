@@ -47,7 +47,7 @@
   --space-stack-lg: clamp(2rem, 5vw, 4rem);
   --space-hud-inset: clamp(1rem, 3vw, 2rem);
 
-  /* Stacking order: canvas < atmosphere overlay < content < HUD < header < preloader < future overlay */
+  /* Stacking order: canvas < atmosphere overlay < content < HUD < header < preloader < overlay < cursor */
   --z-canvas: 0;
   --z-atmosphere: 10;
   --z-content: 20;
@@ -55,4 +55,8 @@
   --z-header: 40;
   --z-preloader: 50;
   --z-overlay: 60;
+  /* Above every overlay, including ones portaled to document.body (which
+     paint on top of same-z-index siblings by DOM order) — the cursor orb
+     must never end up hidden behind a modal it's supposed to hover over. */
+  --z-cursor: 70;
 }

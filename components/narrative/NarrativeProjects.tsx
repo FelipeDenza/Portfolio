@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useLoadingPhase, useReducedMotion } from "@/components/providers";
 import { scrollLock } from "@/lib/lenis/lenisBridge";
 import { useActiveActIndex } from "./useActiveStep";
+import { ProjectDemoTrigger } from "./ProjectDemoTrigger";
 import { narrativeActs, projectsData, type NarrativeProject } from "./narrative.data";
 
 const PROJECTS_ACT_INDEX = narrativeActs.findIndex((act) => act.id === "experiencia");
@@ -26,15 +27,13 @@ export function NarrativeProjects() {
   // and the reduced-motion native-scroll mode, which has no Lenis at all.
   useEffect(() => {
     if (!selected) return;
-    scrollLock.active = true;
-    document.documentElement.style.overflow = "hidden";
+    scrollLock.acquire();
     const handleKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") setSelected(null);
     };
     window.addEventListener("keydown", handleKey);
     return () => {
-      scrollLock.active = false;
-      document.documentElement.style.overflow = "";
+      scrollLock.release();
       window.removeEventListener("keydown", handleKey);
     };
   }, [selected]);
@@ -139,7 +138,13 @@ export function NarrativeProjects() {
                     <span aria-hidden="true">→</span>
                   </a>
                 ) : (
-                  <span className="text-ink/40">Demo próximamente</span>
+                  <ProjectDemoTrigger
+                    title={selected.title}
+                    code={selected.code}
+                    year={selected.year}
+                    accent={selected.accent}
+                    images={selected.link.images}
+                  />
                 )}
               </div>
             </motion.article>

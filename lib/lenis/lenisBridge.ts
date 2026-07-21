@@ -11,8 +11,30 @@ export const lenisBridge: { instance: Lenis | null } = {
 
 /**
  * While active, SmoothScrollProvider swallows every wheel/touch input before
- * Lenis moves — used by modal overlays (project detail) to freeze the
- * narrative underneath. Native/keyboard scrolling is blocked separately via
- * `overflow: hidden` by whoever sets this.
+ * Lenis moves — used by modal overlays (project detail, demo gallery) to
+ * freeze the narrative underneath. Native/keyboard scrolling is blocked via
+ * `overflow: hidden`, applied here too so callers only touch one API.
+ *
+ * Reference-counted: overlays can nest (the demo gallery opens from inside
+ * the project detail dialog), so releasing an inner lock must not unlock an
+ * outer one that's still open.
  */
-export const scrollLock = { active: false };
+let lockCount = 0;
+
+function applyOverflow() {
+  document.documentElement.style.overflow = lockCount > 0 ? "hidden" : "";
+}
+
+export const scrollLock = {
+  get active() {
+    return lockCount > 0;
+  },
+  acquire() {
+    lockCount += 1;
+    applyOverflow();
+  },
+  release() {
+    lockCount = Math.max(0, lockCount - 1);
+    applyOverflow();
+  },
+};

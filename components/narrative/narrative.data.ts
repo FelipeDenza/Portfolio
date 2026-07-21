@@ -52,7 +52,11 @@ export interface NarrativeAct {
 
 /* ————— Proyectos (cards apiladas en el acto EXPERIENCIA) ————— */
 
-export type ProjectLink = { type: "repo"; href: string } | { type: "demo-placeholder" };
+export type ProjectImage = { src: string; alt: string; caption: string };
+
+export type ProjectLink =
+  | { type: "repo"; href: string }
+  | { type: "gallery"; images: ProjectImage[] };
 
 export interface NarrativeProject {
   code: string;
@@ -68,6 +72,11 @@ export interface NarrativeProject {
    */
   accent: string;
 }
+
+// Plain <img> src values aren't basePath-aware like next/link, so static
+// assets need this prefix manually — see NEXT_PUBLIC_BASE_PATH in next.config.ts.
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const withBasePath = (path: string) => `${BASE_PATH}${path}`;
 
 export const projectsData: NarrativeProject[] = [
   {
@@ -88,7 +97,56 @@ export const projectsData: NarrativeProject[] = [
     ],
     description:
       "Plataforma para una psicóloga que centraliza gestión de turnos y pacientes, y venta de contenido propio. Turnos fijos (semanales) o puntuales por día. Módulo de e-books: publica contenido que los pacientes compran y leen en la misma plataforma. Backend en Java/Spring Boot, persistencia MySQL, frontend HTML/CSS/JS. En desarrollo activo.",
-    link: { type: "demo-placeholder" },
+    link: {
+      type: "gallery",
+      images: [
+        {
+          src: withBasePath("/images/psicovictoria/home.jpg"),
+          alt: "Página de inicio de Psicovictoria",
+          caption: "Inicio",
+        },
+        {
+          src: withBasePath("/images/psicovictoria/login.jpg"),
+          alt: "Panel del paciente ya logueado",
+          caption: "Panel del paciente",
+        },
+        {
+          src: withBasePath("/images/psicovictoria/mis-turnos.jpg"),
+          alt: "Listado de turnos del paciente",
+          caption: "Mis turnos",
+        },
+        {
+          src: withBasePath("/images/psicovictoria/reservar-turno.jpg"),
+          alt: "Formulario para reservar un turno",
+          caption: "Reservar turno",
+        },
+        {
+          src: withBasePath("/images/psicovictoria/progreso.jpg"),
+          alt: "Seguimiento de progreso del paciente",
+          caption: "Seguimiento de progreso",
+        },
+        {
+          src: withBasePath("/images/psicovictoria/recursos.jpg"),
+          alt: "Sección de recursos para pacientes",
+          caption: "Recursos",
+        },
+        {
+          src: withBasePath("/images/psicovictoria/ebook.jpg"),
+          alt: "Módulo de e-books de la plataforma",
+          caption: "Módulo de e-books",
+        },
+        {
+          src: withBasePath("/images/psicovictoria/comprar-ebook.jpg"),
+          alt: "Vista de compra de un e-book",
+          caption: "Comprar e-book",
+        },
+        {
+          src: withBasePath("/images/psicovictoria/admin.jpg"),
+          alt: "Panel de administración",
+          caption: "Panel de administración",
+        },
+      ],
+    },
     accent: "#C99B72",
   },
   {
