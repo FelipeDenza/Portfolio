@@ -1,0 +1,143 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+body {
+  background: var(--color-void);
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+}
+
+/* Keyboard focus must stay visible everywhere per the brief's accessibility bar. */
+:focus-visible {
+  outline: 1px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+/* Native cursor hidden only once the custom cursor has actually mounted
+   (pointer:fine desktop only — see CustomCursor.tsx), never via a static rule. */
+.custom-cursor-active,
+.custom-cursor-active * {
+  cursor: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Per-project living glow for the EXPERIENCIA card deck: an accent-colored
+   light sweeps slowly around the border ring while the outer halo breathes.
+   --accent and --glow-delay come inline from ProjectStack (delay de-syncs the
+   stacked cards). --card-glow-angle must be a registered property to animate;
+   browsers without @property just keep the static border + halo. */
+@property --card-glow-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.project-card {
+  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+}
+
+.project-card::before,
+.project-card::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* The traveling light: a conic arc clipped to a 1px ring over the border. */
+.project-card::before {
+  padding: 1px;
+  background: conic-gradient(
+    from var(--card-glow-angle),
+    transparent 0deg,
+    color-mix(in srgb, var(--accent) 55%, transparent) 40deg,
+    var(--accent) 60deg,
+    color-mix(in srgb, var(--accent) 55%, transparent) 80deg,
+    transparent 120deg
+  );
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: card-light-sweep 7s linear infinite;
+  animation-delay: var(--glow-delay, 0s);
+}
+
+/* The halo, breathing slowly instead of sitting frozen. */
+.project-card::after {
+  box-shadow:
+    0 0 24px color-mix(in srgb, var(--accent) 22%, transparent),
+    0 0 72px color-mix(in srgb, var(--accent) 12%, transparent);
+  animation: card-halo-breathe 5s ease-in-out infinite;
+  animation-delay: var(--glow-delay, 0s);
+}
+
+@keyframes card-light-sweep {
+  to {
+    --card-glow-angle: 360deg;
+  }
+}
+
+@keyframes card-halo-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Film-grain layer for AtmosphereOverlay — an inline SVG feTurbulence tile,
+   stepped through a handful of offsets so it flickers like grain rather than
+   sliding smoothly (which would read as a moving texture, not noise). */
+.atmosphere-grain {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  animation: grain-shift 8s steps(8) infinite;
+}
+
+@keyframes grain-shift {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  10% {
+    transform: translate(-2%, 2%);
+  }
+  20% {
+    transform: translate(2%, -2%);
+  }
+  30% {
+    transform: translate(-2%, -2%);
+  }
+  40% {
+    transform: translate(2%, 2%);
+  }
+  50% {
+    transform: translate(-3%, 1%);
+  }
+  60% {
+    transform: translate(3%, -1%);
+  }
+  70% {
+    transform: translate(-1%, 3%);
+  }
+  80% {
+    transform: translate(1%, -3%);
+  }
+  90% {
+    transform: translate(-2%, 2%);
+  }
+}

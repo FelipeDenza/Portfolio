@@ -1,0 +1,58 @@
+/* Design tokens — Tailwind v4 CSS-first config.
+   Colors/fonts go through @theme so Tailwind generates utilities
+   (bg-void, text-ink, text-ink/60, font-display, font-mono, ...).
+   Fluid spacing and z-index stay as plain custom properties, consumed via
+   Tailwind v4's arbitrary-value var() shorthand, e.g. p-(--space-gutter). */
+
+@theme {
+  --color-void: #050505;
+  --color-surface: #0e0e0e;
+  --color-surface-raised: #161616;
+  --color-ink: #ece8e1;
+
+  --font-display: var(--font-anton), sans-serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
+
+  --text-display-2xl: clamp(4rem, 3rem + 12vw, 13rem);
+  --text-display-2xl--line-height: 0.9;
+  --text-display-xl: clamp(2rem, 1.5rem + 5vw, 5.5rem);
+  --text-display-xl--line-height: 0.95;
+  --text-display-lg: clamp(1.75rem, 1.25rem + 3vw, 3.5rem);
+  --text-display-lg--line-height: 1;
+  --text-display-md: clamp(1.25rem, 1rem + 1.5vw, 2rem);
+  --text-display-md--line-height: 1.05;
+
+  --text-mono-xs: 0.6875rem;
+  --text-mono-xs--line-height: 1.4;
+  --text-mono-sm: 0.75rem;
+  --text-mono-sm--line-height: 1.5;
+  --text-mono-base: 0.875rem;
+  --text-mono-base--line-height: 1.6;
+  --text-mono-lg: 1rem;
+  --text-mono-lg--line-height: 1.6;
+  --text-mono-xl: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  --text-mono-xl--line-height: 1.1;
+
+  /* Editorial lead paragraphs (About/Contact intros) — larger and far more
+     relaxed than the HUD mono scale above, which is tuned for short labels. */
+  --text-lead: clamp(1.125rem, 1rem + 1vw, 1.625rem);
+  --text-lead--line-height: 1.6;
+}
+
+:root {
+  /* Editorial negative-space rhythm, deliberately outside the numeric spacing
+     scale since these are fluid clamps rather than fixed multiples. */
+  --space-gutter: clamp(1.25rem, 4vw, 3rem);
+  --space-section-y: clamp(5rem, 10vw, 10rem);
+  --space-stack-lg: clamp(2rem, 5vw, 4rem);
+  --space-hud-inset: clamp(1rem, 3vw, 2rem);
+
+  /* Stacking order: canvas < atmosphere overlay < content < HUD < header < preloader < future overlay */
+  --z-canvas: 0;
+  --z-atmosphere: 10;
+  --z-content: 20;
+  --z-hud: 30;
+  --z-header: 40;
+  --z-preloader: 50;
+  --z-overlay: 60;
+}
