@@ -21,9 +21,9 @@ interface ImageCarouselProps {
 
 /**
  * Hand-rolled carousel (no embla/swiper in the project) matching the site's
- * framer-motion-driven motion language: autoplay with a slow Ken Burns zoom,
- * drag-to-swipe, and a pill dot rail. Autoplay pauses on hover and respects
- * prefers-reduced-motion (manual nav still works either way).
+ * framer-motion-driven motion language: autoplay, drag-to-swipe, and a pill
+ * dot rail. Autoplay pauses on hover and respects prefers-reduced-motion
+ * (manual nav still works either way).
  */
 export function ImageCarousel({ slides, accent }: ImageCarouselProps) {
   const prefersReducedMotion = useReducedMotion();
@@ -82,14 +82,11 @@ export function ImageCarousel({ slides, accent }: ImageCarouselProps) {
             dragElastic={0.15}
             onDragEnd={handleDragEnd}
           >
-            <motion.img
+            <img
               src={active.src}
               alt={active.alt}
               draggable={false}
               className="h-full w-full object-cover"
-              initial={{ scale: 1 }}
-              animate={{ scale: prefersReducedMotion ? 1 : 1.08 }}
-              transition={{ duration: AUTOPLAY_MS * 2, ease: "easeOut" }}
             />
           </motion.div>
         </AnimatePresence>
@@ -116,8 +113,16 @@ export function ImageCarousel({ slides, accent }: ImageCarouselProps) {
         </button>
       </div>
 
-      <div className="flex items-center justify-between gap-4 border-t border-ink/10 px-4 py-3 sm:px-5">
-        <span className="text-mono-xs uppercase tracking-[0.25em] text-ink/50">{active.caption}</span>
+      <div className="flex items-center justify-between gap-4 border-t border-ink/10 bg-surface-raised px-4 py-3 sm:px-5">
+        <span
+          className="text-mono-xs uppercase tracking-[0.25em]"
+          style={{
+            color: accent,
+            textShadow: `0 0 10px color-mix(in srgb, ${accent} 55%, transparent)`,
+          }}
+        >
+          {active.caption}
+        </span>
         <div className="flex items-center gap-3">
           <span className="text-mono-xs text-ink/30">
             {index + 1} / {slides.length}
