@@ -8,12 +8,13 @@ import { getActRange, projectsData, STEP_COUNT } from "./narrative.data";
 
 /**
  * Port of the Vue Bits <ScrollStack /> card-deck effect (pin + per-card scale
- * + stack offset + depth blur, same parameters), adapted to this site's
- * narrative: the original owns its own scroller and its own Lenis instance,
- * which would fight the page-level Lenis that drives the whole experience —
- * so instead the deck is a fixed overlay whose transforms derive from
- * sceneBridge.scrollProgress. One snap step brings in one card; the deck
- * slides out while HABLEMOS forms.
+ * + stack offset, adapted from the original which also had depth blur —
+ * dropped here so a card stays fully legible once it's on top), adapted to
+ * this site's narrative: the original owns its own scroller and its own
+ * Lenis instance, which would fight the page-level Lenis that drives the
+ * whole experience — so instead the deck is a fixed overlay whose transforms
+ * derive from sceneBridge.scrollProgress. One snap step brings in one card;
+ * the deck slides out while HABLEMOS forms.
  *
  * Like the original, transforms are written straight to element styles inside
  * a rAF loop (no React state per frame) with change-thresholds to avoid
@@ -24,14 +25,12 @@ import { getActRange, projectsData, STEP_COUNT } from "./narrative.data";
 const ITEM_STACK_DISTANCE = 30;
 const ITEM_SCALE = 0.03;
 const BASE_SCALE = 0.85;
-const BLUR_AMOUNT = 1;
 // stackPosition — where card tops pin, as a fraction of viewport height.
 const STACK_POSITION = 0.18;
 
 interface CardTransform {
   translateY: number;
   scale: number;
-  blur: number;
 }
 
 const calculateProgress = (value: number, start: number, end: number) => {
@@ -84,13 +83,6 @@ export function ProjectStack() {
       }
       if (!visible) return;
 
-      // Original semantics: the "top" card is the last one whose trigger the
-      // scroll has passed; everything beneath it picks up depth blur.
-      let topCardIndex = -1;
-      for (let i = 0; i < cards.length; i++) {
-        if (y > firstCardStep + i - 1) topCardIndex = i;
-      }
-
       cards.forEach((card, i) => {
         if (!card) return;
         const restStep = firstCardStep + i;
@@ -104,23 +96,19 @@ export function ProjectStack() {
         const translateY = pinnedOffset + (1 - entry) * viewportHeight * 0.9;
         const targetScale = BASE_SCALE + i * ITEM_SCALE;
         const scale = 1 - entry * (1 - targetScale);
-        const blur = i < topCardIndex ? (topCardIndex - i) * BLUR_AMOUNT : 0;
 
         const next: CardTransform = {
           translateY: Math.round(translateY * 100) / 100,
           scale: Math.round(scale * 1000) / 1000,
-          blur: Math.round(blur * 100) / 100,
         };
         const prev = lastTransforms.get(i);
         const hasChanged =
           !prev ||
           Math.abs(prev.translateY - next.translateY) > 0.1 ||
-          Math.abs(prev.scale - next.scale) > 0.001 ||
-          Math.abs(prev.blur - next.blur) > 0.1;
+          Math.abs(prev.scale - next.scale) > 0.001;
 
         if (hasChanged) {
           card.style.transform = `translate3d(-50%, ${next.translateY}px, 0) scale(${next.scale})`;
-          card.style.filter = next.blur > 0 ? `blur(${next.blur}px)` : "";
           lastTransforms.set(i, next);
         }
       });
@@ -147,7 +135,7 @@ export function ProjectStack() {
               top: `${STACK_POSITION * 100}%`,
               transformOrigin: "top center",
               backfaceVisibility: "hidden",
-              willChange: "transform, filter",
+              willChange: "transform",
               transform: "translate3d(-50%, 120vh, 0)",
               "--accent": project.accent,
               "--glow-delay": `${index * -1.8}s`,
