@@ -9,7 +9,7 @@ import { narrativeActs } from "./narrative.data";
  * One-line mono caption for whichever act owns the viewport — the whisper of
  * content the pure-canvas narrative keeps (echoing the small texts on
  * aboutluca.com). Swaps with a cross-fade keyed on the act id. Acts without a
- * caption (stack, experiencia) bring their own overlay component instead.
+ * caption (stack, experiencia, materias) bring their own overlay component instead.
  */
 export function NarrativeCaptions() {
   const { phase } = useLoadingPhase();

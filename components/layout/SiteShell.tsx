@@ -11,6 +11,7 @@ import { Preloader } from "@/components/preloader/Preloader";
 import { NarrativeCaptions } from "@/components/narrative/NarrativeCaptions";
 import { NarrativeStack } from "@/components/narrative/NarrativeStack";
 import { ProjectStack } from "@/components/narrative/ProjectStack";
+import { NarrativeSubjects } from "@/components/narrative/NarrativeSubjects";
 import { BackToTop } from "@/components/narrative/BackToTop";
 import { ActLeds } from "@/components/narrative/ActLeds";
 import { NarrativeContact } from "@/components/narrative/NarrativeContact";
@@ -31,6 +32,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <NarrativeCaptions />
       <NarrativeStack />
       <ProjectStack />
+      <NarrativeSubjects />
       <NarrativeContact />
       <BackToTop />
       <ActLeds />

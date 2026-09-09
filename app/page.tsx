@@ -3,6 +3,7 @@ import {
   portfolioContent,
   projectsData,
   stackLayers,
+  subjectLevels,
   STEP_COUNT,
 } from "@/components/narrative/narrative.data";
 
@@ -40,6 +41,21 @@ export default function Home() {
             </li>
           ))}
         </ul>
+
+        <h2>Materias</h2>
+        {subjectLevels.map((level) => (
+          <div key={level.level}>
+            <h3>Nivel {level.level}</h3>
+            <ul>
+              {level.subjects.map((subject) => (
+                <li key={subject.code}>
+                  [{subject.code}] {subject.name}
+                  {subject.elective && " (electiva)"} — {subject.description}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
 
         <h2>Stack</h2>
         <p>

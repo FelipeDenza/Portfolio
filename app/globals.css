@@ -48,7 +48,9 @@ body {
 }
 
 .project-card::before,
-.project-card::after {
+.project-card::after,
+.subject-glow::before,
+.subject-glow::after {
   content: "";
   position: absolute;
   inset: -1px;
@@ -57,7 +59,8 @@ body {
 }
 
 /* The traveling light: a conic arc clipped to a 1px ring over the border. */
-.project-card::before {
+.project-card::before,
+.subject-glow::before {
   padding: 1px;
   background: conic-gradient(
     from var(--card-glow-angle),
@@ -80,6 +83,17 @@ body {
   box-shadow:
     0 0 24px color-mix(in srgb, var(--accent) 22%, transparent),
     0 0 72px color-mix(in srgb, var(--accent) 12%, transparent);
+  animation: card-halo-breathe 5s ease-in-out infinite;
+  animation-delay: var(--glow-delay, 0s);
+}
+
+/* Same traveling-light ring, scaled down for the small MATERIAS subject
+   cards packed into a dense grid — a project-card-sized halo would bleed
+   into neighboring cards. */
+.subject-glow::after {
+  box-shadow:
+    0 0 6px color-mix(in srgb, var(--accent) 30%, transparent),
+    0 0 16px color-mix(in srgb, var(--accent) 16%, transparent);
   animation: card-halo-breathe 5s ease-in-out infinite;
   animation-delay: var(--glow-delay, 0s);
 }

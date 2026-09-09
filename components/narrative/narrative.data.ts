@@ -184,6 +184,288 @@ export const projectsData: NarrativeProject[] = [
   },
 ];
 
+/* ————— Materias (plan de estudio, mostrado en el acto MATERIAS) ————— */
+
+export interface Subject {
+  code: string;
+  name: string;
+  description: string;
+  /** Renders under a separate "Electivas" heading within its level column. */
+  elective?: boolean;
+  /** Undefined = not yet started/no status effect applied. */
+  status?: "aprobada" | "firmada" | "cursando";
+}
+
+export interface SubjectLevel {
+  level: number;
+  subjects: Subject[];
+}
+
+export const subjectLevels: SubjectLevel[] = [
+  {
+    level: 1,
+    subjects: [
+      {
+        code: "082021",
+        name: "Algoritmos y Estructura de Datos",
+        description:
+          "Fundamentos de programación, diseño de algoritmos y estructuras como listas, pilas, colas y árboles.",
+        status: "aprobada",
+      },
+      {
+        code: "232010",
+        name: "Lógica y Estructuras Discretas",
+        description:
+          "Lógica proposicional, conjuntos, relaciones, grafos y matemática discreta como base del pensamiento formal.",
+        status: "aprobada",
+      },
+      {
+        code: "232011",
+        name: "Sistemas y Procesos de Negocio",
+        description:
+          "Cómo funcionan las organizaciones y sus procesos, para entender el contexto donde vive un sistema de información.",
+        status: "aprobada",
+      },
+      {
+        code: "950701",
+        name: "Álgebra y Geometría Analítica",
+        description:
+          "Vectores, matrices, sistemas de ecuaciones y geometría en el plano y el espacio.",
+        status: "aprobada",
+      },
+      {
+        code: "950702",
+        name: "Análisis Matemático I",
+        description: "Cálculo de una variable: límites, derivadas e integrales.",
+        status: "aprobada",
+      },
+      {
+        code: "951602",
+        name: "Inglés Técnico Nivel I",
+        description: "Comprensión de textos técnicos en inglés.",
+        status: "aprobada",
+      },
+      {
+        code: "082022",
+        name: "Arquitectura de Computadores",
+        description:
+          "Cómo está construida una computadora por dentro: CPU, memoria, buses, representación de datos.",
+        status: "firmada",
+      },
+      {
+        code: "950605",
+        name: "Física I",
+        description: "Mecánica clásica: cinemática, dinámica, energía.",
+        status: "firmada",
+      },
+    ],
+  },
+  {
+    level: 2,
+    subjects: [
+      {
+        code: "950703",
+        name: "Análisis Matemático II",
+        description:
+          "Cálculo de varias variables, integrales múltiples y ecuaciones diferenciales.",
+        status: "aprobada",
+      },
+      {
+        code: "951604",
+        name: "Ingeniería y Sociedad",
+        description:
+          "Rol del ingeniero, ética profesional y el impacto social y ambiental de la tecnología.",
+        status: "aprobada",
+      },
+      {
+        code: "950606",
+        name: "Física II",
+        description: "Electricidad, magnetismo y ondas.",
+        status: "cursando",
+      },
+      {
+        code: "082025",
+        name: "Sintaxis y Semántica de los Lenguajes",
+        description:
+          "Cómo se definen y procesan los lenguajes de programación: gramáticas, autómatas, compiladores.",
+        status: "firmada",
+      },
+      {
+        code: "082026",
+        name: "Paradigmas de Programación",
+        description:
+          "Estilos de programación como el orientado a objetos, funcional y lógico.",
+        status: "firmada",
+      },
+      {
+        code: "082027",
+        name: "Sistemas Operativos",
+        description: "Gestión de procesos, memoria, archivos y concurrencia.",
+        status: "firmada",
+      },
+      {
+        code: "232020",
+        name: "Análisis de Sistemas de Información",
+        description: "Relevar requerimientos y modelar qué debe hacer un sistema.",
+        status: "firmada",
+      },
+      {
+        code: "951603",
+        name: "Inglés Técnico Nivel II",
+        description: "Continuación del inglés técnico, con textos más complejos.",
+      },
+    ],
+  },
+  {
+    level: 3,
+    subjects: [
+      {
+        code: "232033",
+        name: "Análisis Numérico",
+        description:
+          "Métodos para resolver problemas matemáticos con la computadora de forma aproximada.",
+        status: "aprobada",
+      },
+      {
+        code: "232030",
+        name: "Bases de Datos",
+        description: "Diseño de modelos de datos, SQL y gestión de bases de datos relacionales.",
+        status: "cursando",
+      },
+      {
+        code: "232034",
+        name: "Diseño de Sistemas de Información",
+        description:
+          "Pasar del análisis al diseño de la solución: arquitectura, componentes, interfaces.",
+        status: "cursando",
+      },
+      {
+        code: "950309",
+        name: "Economía",
+        description: "Conceptos económicos aplicados a la toma de decisiones y a los proyectos.",
+        status: "cursando",
+      },
+      {
+        code: "232031",
+        name: "Desarrollo de Software",
+        description:
+          "Construcción de software, buenas prácticas de programación y trabajo en equipo.",
+        status: "firmada",
+      },
+      {
+        code: "950704",
+        name: "Probabilidad y Estadística",
+        description: "Análisis de datos, distribuciones y modelos probabilísticos.",
+        status: "firmada",
+      },
+      {
+        code: "232032",
+        name: "Comunicación de Datos",
+        description: "Cómo se transmite la información entre dispositivos: señales, protocolos básicos.",
+      },
+    ],
+  },
+  {
+    level: 4,
+    subjects: [
+      {
+        code: "232042",
+        name: "Investigación Operativa",
+        description:
+          "Modelos matemáticos para optimizar decisiones: programación lineal, colas, etc.",
+        status: "aprobada",
+      },
+      {
+        code: "232043",
+        name: "Simulación",
+        description:
+          "Modelar sistemas reales para experimentar y analizar su comportamiento por computadora.",
+        status: "cursando",
+      },
+      {
+        code: "950310",
+        name: "Legislación",
+        description:
+          "Marco legal de la actividad profesional, contratos, propiedad intelectual y datos personales.",
+        status: "firmada",
+      },
+      {
+        code: "232040",
+        name: "Ingeniería y Calidad de Software",
+        description: "Procesos, métricas y gestión de la calidad en el desarrollo de software.",
+      },
+      {
+        code: "232041",
+        name: "Redes de Datos",
+        description: "Arquitecturas de red, protocolos (TCP/IP) y diseño de redes.",
+      },
+      {
+        code: "232044",
+        name: "Tecnologías para la Automatización",
+        description: "Sistemas de control, sensores y automatización de procesos.",
+      },
+      {
+        code: "232045",
+        name: "Administración de Sistemas de Información",
+        description:
+          "Gestión de proyectos y del área de sistemas dentro de una organización.",
+      },
+    ],
+  },
+  {
+    level: 5,
+    subjects: [
+      {
+        code: "082035",
+        name: "Sistemas de Gestión",
+        description:
+          "Sistemas empresariales integrados (tipo ERP) que soportan la operación de una empresa.",
+      },
+      {
+        code: "082037",
+        name: "Proyecto Final",
+        description: "Desarrollo completo de un sistema como trabajo culminante de la carrera.",
+      },
+      {
+        code: "082040",
+        name: "Inteligencia Artificial",
+        description: "Técnicas de aprendizaje automático, razonamiento y agentes inteligentes.",
+      },
+      {
+        code: "232050",
+        name: "Ciencia de Datos",
+        description: "Extracción de conocimiento a partir de grandes volúmenes de datos.",
+      },
+      {
+        code: "232051",
+        name: "Gestión Gerencial",
+        description: "Visión de negocio, liderazgo y dirección aplicada a la ingeniería.",
+      },
+      {
+        code: "232052",
+        name: "Seguridad en los Sistemas de Información",
+        description:
+          "Protección de datos y sistemas frente a amenazas: confidencialidad, integridad, disponibilidad.",
+      },
+      {
+        code: "232065",
+        name: "Ingeniería de Requisitos",
+        description:
+          "Técnicas para relevar, documentar y gestionar los requerimientos de un sistema.",
+        elective: true,
+        status: "aprobada",
+      },
+      {
+        code: "232067",
+        name: "Técnicas Avanzadas de Programación",
+        description: "Patrones de diseño y técnicas de programación más sofisticadas.",
+        elective: true,
+        status: "cursando",
+      },
+    ],
+  },
+];
+
 export const narrativeActs: NarrativeAct[] = [
   {
     id: "nombre",
@@ -227,6 +509,17 @@ export const narrativeActs: NarrativeAct[] = [
     maxScale: 1.5,
     steps: 1 + projectsData.length,
     wordHoldSteps: 1,
+  },
+  {
+    // Word sits high like STACK and holds through every step (no
+    // wordHoldSteps override — default is "all of them"): one step per
+    // level, each swapping in below while the MATERIAS title stays put.
+    id: "materias",
+    word: "MATERIAS",
+    position: [0, 1.65, 0],
+    fontSizePx: 260,
+    maxScale: 1.1,
+    steps: subjectLevels.length,
   },
   {
     // Contact caption retired: NarrativeContact renders the full block
